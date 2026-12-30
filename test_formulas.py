@@ -1,4 +1,4 @@
-from formulas import calculate_shannon_entropy, calculate_conditional_entropy
+from formulas import calculate_shannon_entropy, calculate_conditional_entropy, calculate_information_gain
 
 def test_calculate_entropy() -> None:
     pure_node = [0.0,1.0]
@@ -16,3 +16,8 @@ def test_calculate_conditional_entropy() -> None:
         "B": [1.0, 0.0]
     }
     assert calculate_conditional_entropy(feature_proportions, conditional_class_proportions) == 1.0
+
+def test_calculate_information_gain() -> None:
+    entropy = 1
+    conditional_entropy = 1
+    assert calculate_information_gain(entropy, conditional_entropy) == 0.0

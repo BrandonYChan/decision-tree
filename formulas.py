@@ -21,4 +21,10 @@ def calculate_conditional_entropy(
         conditional_entropy = feature_p * calculate_shannon_entropy(class_ps)
         c_entropy_summand.append(conditional_entropy)
     return sum(c_entropy_summand)
+
+def calculate_information_gain(class_entropy:float, conditional_entropy:float) -> float:
+    assert class_entropy>=0 and class_entropy<=1, f"Invalid: entropy out of range for log base 2"
+    assert conditional_entropy>=0 and conditional_entropy<=1, f"Invalid: conditional entropy out of range for log base 2"
+    
+    return class_entropy - conditional_entropy 
     
