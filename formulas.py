@@ -15,12 +15,12 @@ def calc_cond_entropy(
     feature_proportions:dict[str, float],
     conditional_class_proportions:dict[str, list[float]]
     ) -> float:    
-    c_entropy_summand = []
+    cond_entropy_summand = []
     for feature, feature_p in feature_proportions.items():
-        class_ps = conditional_class_proportions[feature]
-        conditional_entropy = feature_p * calc_entropy(class_ps)
-        c_entropy_summand.append(conditional_entropy)
-    return sum(c_entropy_summand)
+        class_proportions = conditional_class_proportions[feature]
+        conditional_entropy = feature_p * calc_entropy(class_proportions)
+        cond_entropy_summand.append(conditional_entropy)
+    return sum(cond_entropy_summand)
 
 def calc_info_gain(class_entropy:float, conditional_entropy:float) -> float:
     assert class_entropy>=0 and class_entropy<=1, f"Invalid: entropy out of range for log base 2"
