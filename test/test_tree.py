@@ -1,4 +1,4 @@
-from tree import Node, Tree
+from src.decision_tree.tree import Node, Tree
 
 ID1 = 1
 ID2 = 2

@@ -1,4 +1,4 @@
-from formulas import calc_entropy, calc_cond_entropy, calc_info_gain
+from src.decision_tree.formulas import calc_entropy, calc_cond_entropy, calc_info_gain
 
 def test_calculate_entropy() -> None:
     pure_node = [0.0,1.0]
